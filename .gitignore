@@ -9,6 +9,11 @@ config/*.db-wal
 
 # Logs
 config/*.log
+config/home-assistant.log*
+
+# Runtime
+config/.ha_run.lock
+config/deps/
 
 # Secrets
 config/secrets.yaml
