@@ -1,4 +1,3 @@
-
 # Loads default set of integrations. Do not remove.
 default_config:
 
@@ -9,3 +8,50 @@ frontend:
 automation: !include automations.yaml
 script: !include scripts.yaml
 scene: !include scenes.yaml
+
+sensor:
+  - platform: rest
+    name: Home Monitor Latest
+    resource: https://home-monitor.aldeaandrei.ro/api/readings?deviceId=1&timeframe=last_2_days
+    scan_interval: 60
+
+    value_template: "{{ value_json[0].temperature22 }}"
+
+    json_attributes_path: "$.[0]"
+    json_attributes:
+      - created_at
+      - temperature22
+      - humidity22
+      - bmp_pressure
+
+template:
+  - sensor:
+      - name: Home Monitor Temperature
+        unique_id: home_monitor_temperature
+        device_class: temperature
+        state_class: measurement
+        unit_of_measurement: "°C"
+        state: >
+          {{ state_attr('sensor.home_monitor_latest', 'temperature22') }}
+
+      - name: Home Monitor Humidity
+        unique_id: home_monitor_humidity
+        device_class: humidity
+        state_class: measurement
+        unit_of_measurement: "%"
+        state: >
+          {{ state_attr('sensor.home_monitor_latest', 'humidity22') }}
+
+      - name: Home Monitor Pressure
+        unique_id: home_monitor_pressure
+        device_class: atmospheric_pressure
+        state_class: measurement
+        unit_of_measurement: "hPa"
+        state: >
+          {{ state_attr('sensor.home_monitor_latest', 'bmp_pressure') }}
+
+      - name: Home Monitor Last Reading
+        unique_id: home_monitor_last_reading
+        device_class: timestamp
+        state: >
+          {{ as_datetime(state_attr('sensor.home_monitor_latest', 'created_at')) }}
