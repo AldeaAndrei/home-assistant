@@ -1,0 +1,18 @@
+# Home Assistant runtime state
+config/.storage/
+
+# Databases
+config/home-assistant_v2.db*
+config/*.db
+config/*.db-shm
+config/*.db-wal
+
+# Logs
+config/*.log
+
+# Secrets
+config/secrets.yaml
+
+# Temporary files
+config/__pycache__/
+config/.DS_Store
